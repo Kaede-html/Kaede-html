@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenneth M. Paduga | VA Portfolio</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed,
+                  linear-gradient(135deg, rgba(30,30,30,0.8), rgba(15,15,15,0.9));
+      background-blend-mode: overlay;
+      background-size: cover;
+      color: #ddd;
+    }
+    header {
+      background: rgba(25,25,25,0.85);
+      color: #f1f1f1;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 2px solid #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #00adb5;
+      box-shadow: 0 0 12px rgba(0,173,181,0.7);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    header img:hover {
+      transform: scale(1.05);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.8em;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #00adb5;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      text-shadow: 0 0 6px rgba(0,173,181,0.6);
+    }
+    nav {
+      background: rgba(20,20,20,0.9);
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+    nav a {
+      color: #ddd;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav a:hover {
+      background: #00adb5;
+      color: #111;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+      background: rgba(40,40,40,0.9);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+      margin-bottom: 40px;
+    }
+    h2 {
+      color: #00adb5;
+      margin-bottom: 20px;
+      font-size: 2em;
+      text-align: center;
+      text-shadow: 0 0 6px rgba(0,173,181,0.6);
+    }
+    p {
+      color: #e0e0e0;
+      font-size: 1.05em;
+    }
+    .services ul, .why ul {
+      list-style: none;
+      padding: 0;
+    }
+    .services li, .why li {
+      background: rgba(30,30,30,0.9);
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      color: #ccc;
+      border-left: 4px solid #00adb5;
+    }
+    .contact a {
+      color: #00adb5;
+      text-decoration: none;
+    }
+    .resume-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: #00adb5;
+      color: #111;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0,173,181,0.6);
+    }
+    .resume-btn:hover {
+      background: #06d6d6;
+      color: #111;
+      box-shadow: 0 0 16px rgba(0,173,181,0.9);
+    }
+    footer {
+      background: rgba(15,15,15,0.9);
+      color: #bbb;
+      text-align: center;
+      padding: 25px;
+      margin-top: 20px;
+      border-top: 1px solid #444;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border: 4px solid #00adb5;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,173,181,0.8);
+    }
+    .lightbox .close-btn {
+      color: #fff;
+      font-size: 2em;
+      font-weight: bold;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lightbox .close-btn:hover {
+      color: #00adb5;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="4ff41b21-9382-49fa-bf5d-3f5c77f78aea.png" alt="Kenneth M. Paduga" onclick="openLightbox(this.src)">
+    <div>
+      <h1>Kenneth M. Paduga</h1>
+      <p>I WILL BE YOUR ONLINE SIDEKICK</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why Work With Me</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am Kenneth M. Paduga, a dedicated and detail-oriented Virtual Assistant. I hold a <strong>Bachelor of Secondary Education major in Filipino</strong> and I am a <strong>Licensed Professional Teacher</strong>. I also have a <strong>CEFR certificate (C2 Level of Proficiency)</strong>. With 10 months of experience as an Office Secretary and 1 year of experience as an Online English Teacher, I bring professionalism, adaptability, and strong communication skills to my work as a VA.</p>
+  </section>
+
+  <section id="services" class="services">
+    <h2>Services</h2>
+    <ul>
+      <li>Manage Calendar & Booking Appointments</li>
+      <li>Data Entry</li>
+      <li>Lead Generation</li>
+      <li>Excel</li>
+      <li>General Virtual Assistance</li>
+      <li>Website Research</li>
+    </ul>
+  </section>
+
+  <section id="why" class="why">
+    <h2>Why Work With Me</h2>
+    <p>Even though I am a beginner Virtual Assistant, I bring with me strong academic and professional experiences that make me reliable and efficient. Here’s why clients choose me:</p>
+    <ul>
+      <li><strong>Dependable & Organized:</strong> I ensure tasks are completed on time with attention to detail.</li>
+      <li><strong>Excellent Communication:</strong> With teaching experience and C2 English proficiency, I can communicate effectively with clients and teams.</li>
+      <li><strong>Adaptable & Fast Learner:</strong> I quickly adjust to new tools, systems, and workflows.</li>
+      <li><strong>Professional Background:</strong> My experience as an Office Secretary and Online Teacher gives me strong administrative and multitasking skills.</li>
+      <li><strong>Client-Centered Approach:</strong> I focus on supporting business growth by taking care of the tasks that matter most.</li>
+    </ul>
+    <div style="text-align:center;">
+      <a href="Paduga_Kenneth_Resume.pdf" class="resume-btn" target="_blank">📄 View My Resume</a>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:kaedekenneth@gmail.com">kaedekenneth@gmail.com</a></p>
+    <p>Phone: <a href="tel:+639082581579">+63 908 258 1579</a> / <a href="tel:+639952514757">+63 995 251 4757</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/kenneth-paduga-337773360/" target="_blank">View Profile</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Kenneth M. Paduga. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close-btn" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Profile Picture">
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
